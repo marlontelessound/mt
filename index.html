@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  SITE PORTFÓLIO — MARLON TELES
+  Como usar: renomeie este arquivo para index.html e abra no
+  navegador. Para publicar de graça: GitHub Pages, Netlify
+  ou Vercel. Tudo (visual e movimento) está neste arquivo só.
+  ============================================================ -->
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<!-- Esta linha faz o site se adaptar à tela do celular -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marlon Teles — Sound Designer | Editor de Vídeo</title>
+<meta name="description" content="Portfólio de Marlon Teles: sound design, trilha sonora, pós-produção de áudio, edição de vídeo e produção musical. Rio de Janeiro/RJ.">
+<style>
+/* ================= VISUAL (CSS) =================
+   Aqui ficam as cores, fontes e espaçamentos.
+   Para mudar a cor principal, troque o valor de --vermelho. */
+:root{
+  --preto:#0a0a0a; --preto2:#141414; --branco:#f5f5f5;
+  --cinza:#b8b8b8; --vermelho:#e10600; --linha:#2a2a2a;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--preto);color:var(--branco);
+  font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+section{max-width:1080px;margin:0 auto;padding:72px 20px}
+h2{font-size:2rem;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+h2 span{color:var(--vermelho)}
+.sub{color:var(--cinza);margin-bottom:32px}
+
+/* Barra do topo, fixa ao rolar a página */
+header{position:fixed;top:0;left:0;right:0;z-index:10;
+  background:rgba(10,10,10,.92);border-bottom:1px solid var(--linha)}
+nav{max-width:1080px;margin:0 auto;padding:14px 20px;
+  display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:1.6rem;font-weight:bold;letter-spacing:2px}
+.logo b{color:var(--vermelho)}
+.menu{display:flex;gap:22px;font-size:.95rem}
+.menu a:hover{color:var(--vermelho)}
+.botao-menu{display:none;background:none;border:0;color:var(--branco);
+  font-size:1.5rem;cursor:pointer}
+
+/* Abertura (primeira tela) */
+.abertura{min-height:100vh;display:flex;flex-direction:column;
+  justify-content:center;padding-top:110px}
+.abertura .cargo{color:var(--vermelho);text-transform:uppercase;
+  letter-spacing:3px;font-weight:bold}
+.abertura h1{font-size:clamp(2.6rem,8vw,5rem);line-height:1.05;
+  text-transform:uppercase;margin:12px 0}
+.abertura p{color:var(--cinza);max-width:620px;font-size:1.1rem}
+/* Onda sonora decorativa, feita só com CSS */
+.onda{display:flex;gap:5px;align-items:center;height:56px;margin:30px 0}
+.onda i{width:5px;background:var(--vermelho);border-radius:3px;
+  animation:pulsar 1.1s ease-in-out infinite alternate}
+.onda i:nth-child(odd){height:34px}.onda i:nth-child(even){height:52px}
+.onda i:nth-child(3n){height:20px;background:var(--branco)}
+@keyframes pulsar{from{transform:scaleY(.45)}to{transform:scaleY(1)}}
+.botoes{display:flex;gap:14px;flex-wrap:wrap}
+.btn{padding:13px 26px;border:2px solid var(--vermelho);font-weight:bold;
+  text-transform:uppercase;letter-spacing:1px}
+.btn.cheio{background:var(--vermelho)}
+.btn:hover{background:var(--branco);border-color:var(--branco);color:var(--preto)}
+
+/* Cartões de serviços, projetos e músicas */
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+/* Serviços: cartões um pouco mais largos, para a grade fechar equilibrada */
+.grade-servicos{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.cartao{background:var(--preto2);border:1px solid var(--linha);
+  border-top:4px solid var(--vermelho);padding:24px}
+.cartao h3{margin-bottom:8px}
+.cartao p{color:var(--cinza);font-size:.97rem}
+.cartao a{color:var(--vermelho);font-weight:bold;display:inline-block;margin-top:14px}
+.cartao a:hover{text-decoration:underline}
+
+/* Vídeos incorporados do YouTube (tocam dentro do seu site) */
+.grade-videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.video{background:var(--preto2);border:1px solid var(--linha);
+  border-top:4px solid var(--vermelho);padding:20px}
+.video h3{margin-bottom:6px}
+.video p{color:var(--cinza);font-size:.97rem;margin-bottom:10px}
+.video p:last-of-type{margin-bottom:16px}
+.video .equipe{font-size:.88rem}
+.video a{color:var(--vermelho);font-weight:bold;display:inline-block;margin-top:14px}
+.video a:hover{text-decoration:underline}
+/* Caixa 16:9: mantém o formato de vídeo horizontal em qualquer tela */
+.player{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* Caixa 9:16: formato vertical de Reel/Shorts, centralizada e estreita */
+.player.vertical{aspect-ratio:9/16;max-width:320px;margin:0 auto}
+/* Cards de trilhas no SoundCloud (clicáveis, abrem em nova aba) */
+.trilhas-titulo{font-size:1.4rem;text-transform:uppercase;letter-spacing:1px;margin:44px 0 8px}
+.trilhas-titulo span{color:var(--vermelho)}
+a.cartao-soundcloud{display:block;transition:border-color .2s}
+a.cartao-soundcloud:hover{border-color:var(--vermelho)}
+.cartao-soundcloud .ouvir{display:inline-block;margin-top:16px;padding:10px 20px;
+  background:var(--vermelho);color:var(--branco);font-weight:bold;
+  text-transform:uppercase;letter-spacing:1px;font-size:.85rem}
+a.cartao-soundcloud:hover .ouvir{background:var(--branco);color:var(--preto)}
+.mais-behance{text-align:center;color:var(--cinza);margin-top:30px;font-size:.95rem}
+.mais-behance a{color:var(--vermelho);font-weight:bold}
+.mais-behance a:hover{text-decoration:underline}
+
+/* Lista de ferramentas em etiquetas */
+.etiquetas{display:flex;flex-wrap:wrap;gap:10px}
+.etiquetas span{border:1px solid var(--linha);padding:8px 16px;
+  background:var(--preto2)}
+.etiquetas span:hover{border-color:var(--vermelho);color:var(--vermelho)}
+.sobre p{color:var(--cinza);max-width:760px;margin-bottom:16px}
+.sobre strong{color:var(--branco)}
+.contato{text-align:center}
+.contato .email{font-size:clamp(1.1rem,4vw,1.7rem);font-weight:bold;
+  color:var(--vermelho);word-break:break-all}
+footer{border-top:1px solid var(--linha);text-align:center;
+  padding:28px 20px;color:var(--cinza);font-size:.9rem}
+
+/* Ajustes para celular (telas até 700px) */
+@media(max-width:700px){
+  .botao-menu{display:block}
+  .menu{display:none;position:absolute;top:62px;left:0;right:0;
+    background:var(--preto);flex-direction:column;padding:18px 20px;
+    border-bottom:1px solid var(--linha)}
+  .menu.aberto{display:flex}
+  section{padding:52px 18px}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= TOPO / MENU =================
+     Para mudar um item do menu, edite o texto do link.
+     O href="#sobre" leva até a seção com id="sobre". -->
+<header>
+  <nav>
+    <a class="logo" href="#inicio">M<b>T</b></a>
+    <button class="botao-menu" id="botaoMenu" aria-label="Abrir menu">☰</button>
+    <div class="menu" id="menu">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#videos">Vídeos</a>
+      <a href="#musicas">Músicas</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </nav>
+</header>
+
+<!-- ================= ABERTURA ================= -->
+<section class="abertura" id="inicio">
+  <p class="cargo">Sound Designer | Editor de Vídeo</p>
+  <h1>Marlon<br>Teles</h1>
+  <p>Construção sonora, trilha, pós-produção de áudio e edição de vídeo.
+     Rio de Janeiro/RJ.</p>
+  <!-- Barrinhas da onda sonora (decorativas) -->
+  <div class="onda" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <div class="botoes">
+    <a class="btn cheio" href="#videos">Ver vídeos</a>
+    <a class="btn" href="#contato">Falar comigo</a>
+  </div>
+</section>
+
+<!-- ================= SOBRE =================
+     Edite os parágrafos abaixo com as suas palavras. -->
+<section class="sobre" id="sobre">
+  <h2>Sobre <span>mim</span></h2>
+  <p class="sub">Áudio e vídeo, da criação à entrega final.</p>
+  <p>Sou estudante de <strong>Cinema e Audiovisual na Universidade
+     Veiga de Almeida</strong> e trabalho com sound design, trilha
+     sonora, pós-produção de áudio e edição de vídeo.</p>
+  <p>Minha formação técnica inclui <strong>Elétrica, Iluminação e
+     Áudio</strong>, <strong>Sonorização para Cinema</strong> e
+     <strong>Produção e Edição de Vídeo</strong>.</p>
+  <p>Na produção musical desde a pandemia, gravo instrumentos,
+     produzo, mixo e masterizo músicas lançadas nas plataformas
+     digitais. Essa trajetória é a base do meu trabalho com
+     construção sonora para audiovisual.</p>
+</section>
+
+<!-- ================= SERVIÇOS =================
+     Para adicionar um serviço, copie um bloco "cartao" inteiro. -->
+<section id="servicos">
+  <h2>Servi<span>ços</span></h2>
+  <p class="sub">O que eu faço para o seu projeto.</p>
+  <div class="grade grade-servicos">
+    <div class="cartao"><h3>Sound Design</h3>
+      <p>Criação e desenho de sons que dão identidade e impacto à cena.</p></div>
+    <div class="cartao"><h3>Trilha Sonora</h3>
+      <p>Música original pensada para o clima e o ritmo do seu vídeo.</p></div>
+    <div class="cartao"><h3>Pós-produção de Áudio</h3>
+      <p>Limpeza, edição, mixagem e masterização do áudio final.</p></div>
+    <div class="cartao"><h3>Edição de Vídeo</h3>
+      <p>Corte, ritmo e montagem para vídeos institucionais e redes sociais.</p></div>
+    <div class="cartao"><h3>Produção Musical</h3>
+      <p>Gravação de instrumentos, arranjo, mixagem e masterização.</p></div>
+  </div>
+</section>
+
+<!-- ================= VÍDEOS (YOUTUBE INCORPORADO) =================
+     Os vídeos abaixo tocam direto aqui no site, incorporados
+     do YouTube. Para adicionar um vídeo novo depois: suba o
+     vídeo no YouTube como "Não listado", copie um bloco
+     "video" inteiro abaixo e troque o código no endereço
+     youtube.com/embed/CODIGO pelo código do novo vídeo
+     (a parte depois de "watch?v=" ou depois de "youtu.be/").
+     Os títulos e descrições também são editáveis: é só
+     trocar o texto entre <h3>...</h3> e <p>...</p>. -->
+<section id="videos">
+  <h2>Víde<span>os</span></h2>
+  <p class="sub">Meus trabalhos em vídeo, direto aqui no meu site. Aperte o play.</p>
+  <div class="grade-videos">
+    <!-- VÍDEO JÁ INCORPORADO: "O guarda chuva"
+         Link original: https://youtu.be/WF0nbu9Q_os?si=-T6KQp23gs5MDiyo
+         O código WF0nbu9Q_os já está colado no embed abaixo,
+         então este vídeo já toca direto aqui no site. -->
+    <div class="video"><h3>O Guarda Chuva</h3>
+      <p>Trabalho final da disciplina de Videoarte do curso de Cinema e
+         Audiovisual, com narrativa inspirada em filmes clássicos. Criei
+         toda a sonoridade original com técnicas de Sound Design e também
+         contribuí para a edição, a captação e a encenação.</p>
+      <div class="player">
+        <iframe src="https://www.youtube.com/embed/WF0nbu9Q_os" title="O guarda chuva — Marlon Teles" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div></div>
+    <!-- VÍDEO JÁ INCORPORADO: "Vídeo autobiográfico"
+         Link original: https://youtu.be/ZYevviY8AS8?si=Nkdz8xyyS5Ctds26
+         O código ZYevviY8AS8 já está colado no embed abaixo,
+         então este vídeo já toca direto aqui no site. -->
+    <div class="video"><h3>Vídeo autobiográfico</h3>
+      <p>Também para a disciplina de Videoarte, retrato momentos do meu
+         cotidiano de forma simples, objetiva e pessoal, transformando
+         experiências comuns em uma narrativa visual da minha rotina e da
+         minha visão de mundo. Fiz a edição completa no InShot.</p>
+      <div class="player">
+        <iframe src="https://www.youtube.com/embed/ZYevviY8AS8" title="Vídeo autobiográfico — Marlon Teles" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div></div>
+    <!-- VÍDEO JÁ INCORPORADO: "Vídeo institucional"
+         Link original: https://youtu.be/dhK141ma50w?si=CYFFx0SYKIMBJrz6
+         O código dhK141ma50w já está colado no embed abaixo,
+         então este vídeo já toca direto aqui no site. -->
+    <div class="video"><h3>Vídeo institucional</h3>
+      <p>Vídeo institucional do Grupo Cataratas produzido e editado por
+         mim no Shotcut, buscando transmitir a emoção da marca. O
+         voice-over é meu, gravado com microfone AKG P3S, com o áudio
+         tratado no FL Studio.</p>
+      <div class="player">
+        <iframe src="https://www.youtube.com/embed/dhK141ma50w" title="Vídeo institucional — Marlon Teles" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div></div>
+    <!-- VÍDEO JÁ INCORPORADO: "Clipe temporizador"
+         Link original: https://youtu.be/2acYpHyIbrE?si=xzC-ila6tGYfnxUh
+         O código 2acYpHyIbrE já está colado no embed abaixo,
+         então este vídeo já toca direto aqui no site. -->
+    <div class="video"><h3>Temporizador</h3>
+      <p>Música de minha autoria: gravei e fiz toda a produção musical,
+         com a música gravada e mixada no FL Studio. Também construí o
+         roteiro de gravação do vídeo e fiz a edição no CapCut.</p>
+      <div class="player">
+        <iframe src="https://www.youtube.com/embed/2acYpHyIbrE" title="Clipe temporizador — Marlon Teles" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div></div>
+    <!-- VÍDEO JÁ INCORPORADO: "A última mensagem"
+         Link original: https://youtu.be/aLkYOFzsnKw?si=6YeE8Z5GZ-1QyxuT
+         O código aLkYOFzsnKw já está colado no embed abaixo,
+         então este vídeo já toca direto aqui no site. -->
+    <div class="video"><h3>A última mensagem</h3>
+      <p>Criei os efeitos sonoros com gravações ao vivo no Mixcraft 9
+         Pro, desenvolvendo a sonorização enquanto assistia às cenas.
+         A guitarra é o principal instrumento da trilha, com timbres
+         clean, reverb, delay e dedilhados, numa sonoridade orgânica e
+         conectada à imagem, sem músicas prontas.</p>
+      <div class="player">
+        <iframe src="https://www.youtube.com/embed/aLkYOFzsnKw" title="A última mensagem — Marlon Teles" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div></div>
+    <!-- VÍDEO JÁ INCORPORADO: "Ensaios Pro Futuro"
+         Link original: https://youtu.be/1f-q0yPvfnY?si=QgZRMukMJrLD95p0
+         O código 1f-q0yPvfnY já está colado no embed abaixo,
+         então este vídeo já toca direto aqui no site. -->
+    <div class="video"><h3>Ensaios Pro Futuro</h3>
+      <p>Documentário sobre a realidade, os desafios e a paixão de alunos
+         e profissionais do balé na busca por uma educação artística de
+         qualidade. Assino o Sound Design e a Trilha Sonora, com trilha
+         autoral produzida e mixada integralmente no FL Studio: guitarra
+         e teclado gravados, piano, baixo e bateria virtuais, e trechos
+         de violino executados com guitarra real como controlador MIDI.</p>
+      <p class="equipe">Equipe: Ana Beatriz Motta (Produção/Pesquisa),
+         Júlio Cesar Santiago (Montagem/Edição), João Pedro e Veronica
+         Leite Araujo de Souza (Direção de Fotografia), Marlon da Silva
+         Teles (Sound Design/Trilha Sonora) e Sthefane Rafaela Moraes de
+         Oliveira (Roteiro).</p>
+      <div class="player">
+        <iframe src="https://www.youtube.com/embed/1f-q0yPvfnY" title="Ensaios Pro Futuro — Marlon Teles" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div></div>
+    <!-- VÍDEO JÁ INCORPORADO: "OVNIs Reais: 6 Casos Investigados por Governos ao Redor do Mundo"
+         Link original: https://www.youtube.com/watch?v=3tMsW0h73mo
+         O código 3tMsW0h73mo já está colado no embed abaixo,
+         então este vídeo já toca direto aqui no site. -->
+    <div class="video"><h3>OVNIs Reais: 6 Casos Investigados por Governos ao Redor do Mundo</h3>
+      <p>Mini documentário em que criei todo o projeto de áudio no
+         Mixcraft 9 Pro, compondo as trilhas com sintetizadores enquanto
+         assistia ao vídeo em tempo real. Também fiz o tratamento e a
+         restauração da locução, removendo sopros e impactos no
+         microfone com recortes, compressão e Noise Gate na própria DAW.
+         Referências sonoras: O Enigma de Outro Mundo (1982) e Contatos
+         Imediatos do Terceiro Grau (1977).</p>
+      <div class="player">
+        <iframe src="https://www.youtube.com/embed/3tMsW0h73mo" title="OVNIs Reais: 6 Casos Investigados por Governos ao Redor do Mundo — Marlon Teles" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div></div>
+  </div>
+  <!-- ================= TRILHAS NO SOUNDCLOUD =================
+       Cards clicáveis: abrem a tracklist completa de cada
+       projeto no SoundCloud, em nova aba. -->
+  <h3 class="trilhas-titulo">Trilhas no <span>SoundCloud</span></h3>
+  <p class="sub">Confira algumas das minhas trilhas no SoundCloud.</p>
+  <div class="grade">
+    <a class="cartao cartao-soundcloud" href="https://soundcloud.com/marlon-teles-966922419/sets/ensaios-pro-futuro-tracklist" target="_blank" rel="noopener">
+      <h3>Ensaios Pro Futuro — Tracklist completa</h3>
+      <p>Álbum com todas as músicas do projeto.</p>
+      <span class="ouvir">Ouvir no SoundCloud →</span></a>
+    <a class="cartao cartao-soundcloud" href="https://soundcloud.com/marlon-teles-966922419/the-darkest-hour-1" target="_blank" rel="noopener">
+      <h3>The Darkest Hour — Tracklist completo</h3>
+      <p>Tracklist completo do projeto.</p>
+      <span class="ouvir">Ouvir no SoundCloud →</span></a>
+  </div>
+  <!-- Behance fica como vitrine extra; a casa oficial é este site -->
+  <p class="mais-behance">Mais trabalhos também no
+    <a href="https://www.behance.net/marlonteles1" target="_blank" rel="noopener">meu Behance →</a></p>
+</section>
+
+<!-- ================= MÚSICAS ================= -->
+<section id="musicas">
+  <h2>Produção <span>Musical</span></h2>
+  <p class="sub">Músicas lançadas nas plataformas digitais. Ouça no Spotify.</p>
+  <div class="grade">
+    <div class="cartao"><h3>O Pouco É Muito</h3>
+      <p>Minha primeira produção inteiramente minha, feita na pandemia:
+         todos os instrumentos, mixagem e masterização, com um amigo no teclado.</p>
+      <a href="https://open.spotify.com/intl-pt/track/3Eh9Tfj4CCfk1PWzCAMxBq" target="_blank" rel="noopener">Ouvir no Spotify →</a></div>
+    <div class="cartao"><h3>Sua Decisão</h3>
+      <p>Composição da época da banda VIOLAND, após muitas versões:
+         todos os instrumentos, mixagem e masterização meus.</p>
+      <a href="https://open.spotify.com/intl-pt/track/4qaqAS4Dqv4h78tiGJF84z" target="_blank" rel="noopener">Ouvir no Spotify →</a></div>
+    <div class="cartao"><h3>Living In The Shadows</h3>
+      <p>A produção que considero a minha melhor: guitarra, voz, mixagem
+         e masterização minhas, com três amigos em baixo, bateria e teclado.</p>
+      <a href="https://open.spotify.com/intl-pt/track/1O2poS0OiU6zehMH7xuEvT" target="_blank" rel="noopener">Ouvir no Spotify →</a></div>
+  </div>
+</section>
+
+<!-- ================= FERRAMENTAS =================
+     Para adicionar uma ferramenta, copie uma linha <span>. -->
+<section id="ferramentas">
+  <h2>Ferra<span>mentas</span></h2>
+  <p class="sub">Softwares que uso no dia a dia de áudio e vídeo.</p>
+  <div class="etiquetas">
+    <span>Reaper</span><span>FL Studio</span><span>Mixcraft 9 Pro</span>
+    <span>CapCut</span><span>Shotcut</span><span>InShot</span><span>Edits</span>
+  </div>
+</section>
+
+<!-- ================= CONTATO ================= -->
+<section class="contato" id="contato">
+  <h2>Vamos <span>conversar?</span></h2>
+  <p class="sub">Projeto audiovisual, trilha, edição ou produção musical:
+     me chama.</p>
+  <p><a class="email" href="mailto:marlonteles.work@gmail.com">marlonteles.work@gmail.com</a></p>
+  <div class="botoes" style="justify-content:center;margin-top:28px">
+    <a class="btn cheio" href="https://www.behance.net/marlonteles1" target="_blank" rel="noopener">Behance</a>
+    <a class="btn" href="https://www.linkedin.com/in/marlon-teles-a384a7112/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://www.instagram.com/teles.recording" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</section>
+
+<footer>
+  <p>© <span id="ano"></span> Marlon Teles — Sound Designer | Editor de Vídeo — Rio de Janeiro/RJ</p>
+</footer>
+
+<script>
+/* ================= MOVIMENTO (JavaScript) =================
+   1) Abre e fecha o menu no celular ao tocar no botão ☰.
+   2) Coloca o ano atual sozinho no rodapé. */
+document.getElementById('botaoMenu').addEventListener('click',function(){
+  document.getElementById('menu').classList.toggle('aberto');
+});
+document.getElementById('ano').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
